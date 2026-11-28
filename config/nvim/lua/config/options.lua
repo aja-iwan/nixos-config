@@ -19,13 +19,13 @@ opt.list = true
 opt.number = true
 opt.relativenumber = true
 opt.ruler = false
-opt.scrolloff = 2
+opt.scrolloff = 4
 opt.showmode = false
-opt.sidescrolloff = 4
+opt.sidescrolloff = 8
 opt.signcolumn = "yes"
 opt.smoothscroll = true
 opt.termguicolors = true
-opt.wrap = true
+opt.wrap = false
 
 -- Indentasi dan format
 opt.expandtab = true

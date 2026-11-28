@@ -4,7 +4,7 @@
   users.users."iwan" = {
     isNormalUser = true;
     description = "iwan";
-    extraGroups = [ "networkmanager" "wheel" "video" "kvm" ];
+    extraGroups = [ "networkmanager" "wheel" "video" "render" "kvm" ];
     shell = pkgs.zsh;
     packages = with pkgs; [
       gcc
@@ -22,13 +22,15 @@
   };
 
   environment.systemPackages = with pkgs; [
-    gnome-themes-extra
-    adwaita-icon-theme
+    orchis-theme
+    papirus-icon-theme
+    bibata-cursors
     nwg-look
     brave-origin
     nautilus
     kitty
     neovim
+    yazi
     satty
     pavucontrol
     wl-clipboard

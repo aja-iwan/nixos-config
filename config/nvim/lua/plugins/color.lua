@@ -12,6 +12,10 @@ return {
 		"akinsho/bufferline.nvim",
 		event = "VeryLazy",
 		dependencies = "nvim-tree/nvim-web-devicons",
+		keys = {
+			{ "(", "<cmd>BufferLineMovePrev<CR>" },
+			{ ")", "<cmd>BufferLineMoveNext<CR>" },
+		},
 		opts = {
 			options = {
 				diagnostics = "nvim_lsp",

@@ -54,7 +54,10 @@
     wireplumber.enable = true;
   };
 
-  environment.systemPackages = [ pkgs.brightnessctl ];
+  environment.systemPackages = with pkgs; [
+    brightnessctl
+    playerctl
+  ];
 
   services.printing.enable = true;
 

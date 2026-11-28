@@ -63,8 +63,8 @@ set("n", "N", "Nzzzv", { silent = true, desc = "Previous search" })
 set("n", "z>", "zR", { silent = true, desc = "Open all folds" })
 set("n", "z<", "zM", { silent = true, desc = "Close all folds" })
 set("n", "Q", "<cmd>bdelete<CR>", { desc = "Close buffer" })
-set("n", "_", "<cmd>bprevious<CR>", { silent = true, desc = "Previous buffer" })
 set("n", "+", "<cmd>bnext<CR>", { silent = true, desc = "Next buffer" })
+set("n", "_", "<cmd>bprevious<CR>", { silent = true, desc = "Previous buffer" })
 
 -- Insert
 set("i", "<C-v>", "<C-o>v", { silent = true, desc = "Start visual mode from insert" })
