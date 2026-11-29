@@ -10,14 +10,12 @@ input {
     }
     repeat-delay 300
     repeat-rate 30
-    //numlock
   }
   touchpad {
     tap
-    dwt
-    dwtp
     natural-scroll
     accel-speed 0.3
+    accel-profile "adaptive"
     scroll-factor 1.0
     scroll-method "two-finger"
   }

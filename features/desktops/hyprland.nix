@@ -16,12 +16,13 @@
   };
   
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
-  services.hyprpolkitagent.enable = true;
+  security.pam.services.quickshell = {};
   security.polkit.enable = true;
   
   environment.systemPackages = with pkgs; [
-    hypridle
+    hyprpolkitagent
     hyprsunset
+    hypridle
     qt5.qtwayland
     qt6.qtwayland
   ];

@@ -13,11 +13,11 @@
  
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
   systemd.user.services.niri.enableDefaultPath = false;
-  services.hyprpolkitagent.enable = true;
   security.polkit.enable = true;
  
   environment.systemPackages = with pkgs; [
     xwayland-satellite
+    hyprpolkitagent
     qt5.qtwayland
     qt6.qtwayland
   ];
