@@ -31,8 +31,7 @@
     kitty
     neovim
     yazi
-    satty
-    pavucontrol
+    cliphist
     wl-clipboard
     tree-sitter
     ripgrep

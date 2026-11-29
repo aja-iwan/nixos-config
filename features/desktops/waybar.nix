@@ -7,9 +7,7 @@
     rofi
     grim
     slurp
-    cliphist
     swaynotificationcenter
-    polkit_gnome
   ];
 
   services.upower.enable = true;

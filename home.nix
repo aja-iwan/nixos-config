@@ -53,6 +53,7 @@
       ll = "ls -lah --color=auto";
       tl = "tmux list-sessions";
       tk = "tmux kill-server";
+      f = "fastfetch";
       g = "lazygit";
       n = "nvim";
       b = "btop";
@@ -76,7 +77,7 @@
           dirty="*"
         fi
 
-        PS1_CMD1="%F{red}''${dirty}%f%F{yellow}''${branch}%f"
+        PS1_CMD1="%F{yellow}''${branch}%f%F{red}''${dirty}%f"
       }
 
       PS1='╭─%F{green}%n@%m%f %U%F{blue}%~%f%u %B''${PS1_CMD1}%b
@@ -89,10 +90,6 @@
         [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
         command rm -f -- "$tmp"
       }
-
-      if [ -z "$TMUX" ] && [ -n "$PS1" ]; then
-        exec tmux
-      fi
     '';
   };
 }
