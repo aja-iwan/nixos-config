@@ -5,5 +5,9 @@
     ./cores/hardware.nix
     ./cores/software.nix
     ./cores/systems.nix
+
+    ./desktops/login.nix
+    ./desktops/niri.nix
+    ./desktops/hyprland.nix
   ];
 }

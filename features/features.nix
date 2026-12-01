@@ -1,12 +1,7 @@
 { inputs, config, lib, pkgs, ... }:
 
 {
-  imports = 
-  [
-    ./desktops/login.nix
-    ./desktops/niri.nix
-    ./desktops/hyprland.nix
-
+  imports = [
     ./languages/kotlin.nix
     ./languages/python.nix
     ./languages/rust.nix

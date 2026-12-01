@@ -2,12 +2,10 @@
 
 {
   environment.systemPackages = with pkgs; [
-    waybar
-    awww
+    quickshell
     rofi
     grim
     slurp
-    swaynotificationcenter
   ];
 
   services.upower.enable = true;

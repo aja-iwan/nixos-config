@@ -1,0 +1,5 @@
+[mgr]
+prepend_keymap = [
+	{ on = "<C-c>", run = "noop", desc = "Close the current tab, or quit if it's last" },
+	{ on = "<C-z>", run = "noop", desc = "Suspend the process" },
+]

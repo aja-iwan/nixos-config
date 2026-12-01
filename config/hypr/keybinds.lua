@@ -7,30 +7,30 @@
 local terminal = "kitty"
 local browser = "brave-origin"
 local filemanager = "nautilus"
-local mod = "SUPER"
+local MOD = "SUPER"
 
-hl.bind(mod .. " + Return", hl.dsp.exec_cmd(terminal))
-hl.bind(mod .. " + E", hl.dsp.exec_cmd(filemanager))
-hl.bind(mod .. " + B", hl.dsp.exec_cmd(browser))
+hl.bind(MOD .. " + RETURN", hl.dsp.exec_cmd(terminal))
+hl.bind(MOD .. " + E", hl.dsp.exec_cmd(filemanager))
+hl.bind(MOD .. " + B", hl.dsp.exec_cmd(browser))
 
-hl.bind(mod .. " + Space", hl.dsp.exec_cmd("rofi -show drun"))
-hl.bind(mod .. " + Delete", hl.dsp.exec_cmd("~/.config/rofi/powermenu.sh"))
-hl.bind(mod .. " + A", hl.dsp.exec_cmd("swaync-client -t -sw"))
-hl.bind(mod .. " + C", hl.dsp.exec_cmd("cliphist list | rofi -dmenu | cliphist decode | wl-copy"))
-hl.bind(mod .. " + W", hl.dsp.exec_cmd("awww img $(find ~/nixos/modules/wallpapers -type f | shuf -n 1)"))
+hl.bind(MOD .. " + SPACE", hl.dsp.exec_cmd("rofi -show drun"))
+hl.bind(MOD .. " + DELETE", hl.dsp.exec_cmd("hyprctl dispatch 'hl.dsp.exit()'"))
+hl.bind(MOD .. " + A", hl.dsp.exec_cmd("swaync-client -t -sw"))
+hl.bind(MOD .. " + C", hl.dsp.exec_cmd("cliphist list | rofi -dmenu | cliphist decode | wl-copy"))
+hl.bind(MOD .. " + W", hl.dsp.exec_cmd("qs ipc call wallpaper next"))
+hl.bind(MOD .. " + S", hl.dsp.exec_cmd("pkill quickshell || quickshell"))
 
-hl.bind(mod .. " + ALT + L", hl.dsp.exec_cmd("hyprlock"))
-hl.bind(mod .. " + ALT + M", hl.dsp.exec_cmd("hyprctl dispatch dpms off"))
+hl.bind(MOD .. " + ALT + L", hl.dsp.exec_cmd("hyprlock"))
 
-hl.bind(mod .. " + Q", hl.dsp.window.close())
-hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mod .. " + F", hl.dsp.window.fullscreen({ mode = 1 }))
-hl.bind(mod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = 0 }))
+hl.bind(MOD .. " + Q", hl.dsp.window.close())
+hl.bind(MOD .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(MOD .. " + F", hl.dsp.window.fullscreen({ mode = 1 }))
+hl.bind(MOD .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = 0 }))
 
 local layouts = { "dwindle", "master", "scrolling" }
 local currentLayoutIdx = 1
 
-hl.bind(mod .. " + R", function()
+hl.bind(MOD .. " + R", function()
 	currentLayoutIdx = (currentLayoutIdx % #layouts) + 1
 	local targetLayout = layouts[currentLayoutIdx]
 	hl.config({
@@ -40,7 +40,7 @@ hl.bind(mod .. " + R", function()
 	})
 end)
 
-hl.bind(mod .. " + T", function()
+hl.bind(MOD .. " + D", function()
 	local active = layouts[currentLayoutIdx]
 	if active == "dwindle" then
 		hl.dispatch(hl.dsp.layout("togglesplit"))
@@ -52,33 +52,30 @@ hl.bind(mod .. " + T", function()
 end)
 
 hl.bind(
-	mod .. " + Print",
+	MOD .. " + PRINT",
 	hl.dsp.exec_cmd('grim -g "$(slurp)" ~/Pictures/Screenshots/screenshot-$(date +%y%m%d-%H%M%S).png')
 )
 
--- FIXME ( AKAN DIHAPUS! )
-hl.bind(mod .. " + ALT + R", hl.dsp.exec_cmd("pkill waybar; waybar &"))
-
-hl.bind(mod .. " + left", hl.dsp.focus({ direction = "left" }))
-hl.bind(mod .. " + right", hl.dsp.focus({ direction = "right" }))
-hl.bind(mod .. " + up", hl.dsp.focus({ direction = "up" }))
-hl.bind(mod .. " + down", hl.dsp.focus({ direction = "down" }))
+hl.bind(MOD .. " + LEFT", hl.dsp.focus({ direction = "left" }))
+hl.bind(MOD .. " + RIGHT", hl.dsp.focus({ direction = "right" }))
+hl.bind(MOD .. " + UP", hl.dsp.focus({ direction = "up" }))
+hl.bind(MOD .. " + DOWN", hl.dsp.focus({ direction = "down" }))
 
 for i = 1, 10 do
 	local key = i % 10
-	hl.bind(mod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-	hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+	hl.bind(MOD .. " + " .. key, hl.dsp.focus({ workspace = i }))
+	hl.bind(MOD .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
-hl.bind(mod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(mod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
+hl.bind(MOD .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(MOD .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 
-hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
-hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+hl.bind(MOD .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
+hl.bind(MOD .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 hl.bind(
 	"XF86AudioRaiseVolume",
-	hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
+	hl.dsp.exec_cmd("wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+"),
 	{ locked = true, repeating = true }
 )
 hl.bind(

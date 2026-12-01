@@ -43,6 +43,12 @@ hl.window_rule({
 })
 
 hl.window_rule({
+	name = "nautilus-ws2",
+	match = { class = "^(org\\.gnome\\.Nautilus)$" },
+	workspace = "2",
+})
+
+hl.window_rule({
 	name = "waydroid-ws3",
 	match = { class = "^([Ww]aydroid.*)$" },
 	workspace = "3",

@@ -1,7 +1,7 @@
 { inputs, config, lib, pkgs, ... }:
 
 {
-  imports = [ ./waybar.nix ];
+  imports = [ ./quickshell.nix ];
 
   programs.hyprland = {
     enable = true;
