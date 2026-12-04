@@ -36,4 +36,8 @@
   xdg.configFile."quickshell" = {
     source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos/config/quickshell";
   };
+
+  xdg.configFile."kdeglobals" = {
+    source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos/config/kdeglobals";
+  };
 }

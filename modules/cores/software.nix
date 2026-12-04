@@ -22,10 +22,6 @@
   };
 
   environment.systemPackages = with pkgs; [
-    orchis-theme
-    papirus-icon-theme
-    bibata-cursors
-    nwg-look
     brave-origin
     nautilus
     kitty

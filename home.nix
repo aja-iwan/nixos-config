@@ -55,7 +55,7 @@
       tk = "tmux kill-server";
       f = "fastfetch";
       g = "lazygit";
-      n = "nvim";
+      v = "nvim";
       b = "btop";
       c = "clear";
       h = "history";
