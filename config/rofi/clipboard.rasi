@@ -1,0 +1,28 @@
+@import "config.rasi"
+
+window {
+  width: 50%;
+}
+
+listview {
+  lines: 10;
+}
+
+inputbar {
+  children: [ textbox-icon, entry ];
+}
+
+textbox-icon {
+  str: "󱘣 ";
+  text-color: @accent;
+  padding: 0px 8px 0px 0px;
+  expand: false;
+}
+
+element-icon {
+  enabled: false;
+}
+
+element-text {
+  markup: false;
+}

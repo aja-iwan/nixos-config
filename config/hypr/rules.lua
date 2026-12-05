@@ -4,6 +4,13 @@
 ---- WINDOWS AND WORKSPACES ----
 --------------------------------
 
+for i = 1, 3 do
+	hl.workspace_rule({
+		workspace = tostring(i),
+		persistent = true,
+	})
+end
+
 hl.window_rule({
 	name = "suppress-maximize-events",
 	match = { class = ".*" },

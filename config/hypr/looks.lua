@@ -11,7 +11,7 @@ hl.config({
 		border_size = 2,
 		resize_on_border = true,
 		allow_tearing = false,
-		layout = "dwindle",
+		layout = "scrolling",
 		col = {
 			active_border = { colors = { "#82aaff", "#c099ff" }, angle = 45 },
 			inactive_border = "#1b1d2b",
@@ -72,16 +72,24 @@ hl.config({
 	dwindle = {
 		preserve_split = true,
 	},
-})
 
-hl.config({
 	master = {
 		new_status = "master",
 	},
-})
 
-hl.config({
 	scrolling = {
 		fullscreen_on_one_column = true,
+		column_width = 0.9,
+		focus_fit_method = 0,
+		follow_focus = 1,
+		follow_min_visible = 0.1,
+		explicit_column_widths = "0.5, 1.0",
+		wrap_focus = false,
+		wrap_swapcol = false,
+		direction = "right",
+	},
+
+	cursor = {
+		no_warps = true,
 	},
 })

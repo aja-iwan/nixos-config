@@ -6,14 +6,14 @@ binds {
   Mod+B      hotkey-overlay-title="Browser"  { spawn "brave-origin"; }
 
   Mod+Space  hotkey-overlay-title="Launcher"  { spawn-sh "noctalia msg panel-toggle launcher"; }
-  Mod+Delete hotkey-overlay-title="Session"   { spawn-sh "noctalia msg panel-toggle session"; }
   Mod+Slash  hotkey-overlay-title="Setting"   { spawn-sh "noctalia msg settings-toggle"; }
   Mod+A      hotkey-overlay-title="Control"   { spawn-sh "noctalia msg panel-toggle control-center"; }
   Mod+C      hotkey-overlay-title="Clipboard" { spawn-sh "noctalia msg panel-toggle clipboard"; }
   Mod+W      hotkey-overlay-title="Wallpaper" { spawn-sh "noctalia msg panel-toggle wallpaper"; }
 
-  Mod+Alt+L hotkey-overlay-title="Session Lock"  { spawn-sh "noctalia msg session lock"; }
-  Mod+Alt+M hotkey-overlay-title="Power Monitor" { power-off-monitors; }
+  Ctrl+Alt+P hotkey-overlay-title="Session"       { spawn-sh "noctalia msg panel-toggle session"; }
+  Ctrl+Alt+L hotkey-overlay-title="Session Lock"  { spawn-sh "noctalia msg session lock"; }
+  Ctrl+Alt+M hotkey-overlay-title="Power Monitor" { power-off-monitors; }
 
   Mod+Tab repeat=false { toggle-overview; }
   Mod+Q   repeat=false { close-window; }
@@ -24,7 +24,6 @@ binds {
 
   Mod+V { toggle-window-floating; }
   Mod+R { switch-preset-column-width; }
-  Mod+T { center-column; }
 
   Mod+Print   { screenshot; }
   Shift+Print { screenshot-screen; }

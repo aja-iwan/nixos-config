@@ -7,59 +7,51 @@
 local terminal = "kitty"
 local browser = "brave-origin"
 local filemanager = "nautilus"
+local launcher = "rofi -show drun"
+local clipboard = "cliphist list | rofi -dmenu -display-columns 2 -theme clipboard | cliphist decode | wl-copy"
 local MOD = "SUPER"
 
 hl.bind(MOD .. " + RETURN", hl.dsp.exec_cmd(terminal))
 hl.bind(MOD .. " + E", hl.dsp.exec_cmd(filemanager))
 hl.bind(MOD .. " + B", hl.dsp.exec_cmd(browser))
 
-hl.bind(MOD .. " + SPACE", hl.dsp.exec_cmd("rofi -show drun"))
-hl.bind(MOD .. " + DELETE", hl.dsp.exec_cmd("hyprctl dispatch 'hl.dsp.exit()'"))
-hl.bind(MOD .. " + A", hl.dsp.exec_cmd("swaync-client -t -sw"))
-hl.bind(MOD .. " + C", hl.dsp.exec_cmd("cliphist list | rofi -dmenu | cliphist decode | wl-copy"))
+hl.bind(MOD .. " + SPACE", hl.dsp.exec_cmd(launcher))
+hl.bind(MOD .. " + C", hl.dsp.exec_cmd(clipboard))
+hl.bind(MOD .. " + A", hl.dsp.exec_cmd("hyprcenter"))
 hl.bind(MOD .. " + W", hl.dsp.exec_cmd("qs ipc call wallpaper next"))
-hl.bind(MOD .. " + S", hl.dsp.exec_cmd("pkill quickshell || quickshell"))
+hl.bind(MOD .. " + R", hl.dsp.exec_cmd("pkill quickshell || quickshell"))
 
-hl.bind(MOD .. " + ALT + L", hl.dsp.exec_cmd("hyprlock"))
+hl.bind("CTRL + ALT + DELETE", hl.dsp.exec_cmd("hyprctl dispatch 'hl.dsp.exit()'"))
+hl.bind("CTRL + ALT + P", hl.dsp.exec_cmd("hyprpower"))
+hl.bind("CTRL + ALT + L", hl.dsp.exec_cmd("hyprlock"))
 
 hl.bind(MOD .. " + Q", hl.dsp.window.close())
 hl.bind(MOD .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(MOD .. " + F", hl.dsp.window.fullscreen({ mode = 1 }))
 hl.bind(MOD .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = 0 }))
 
-local layouts = { "dwindle", "master", "scrolling" }
-local currentLayoutIdx = 1
+hl.bind("PRINT", hl.dsp.exec_cmd("grim ~/Pictures/Screenshots/ss-$(date +%y%m%d-%H%M%S).png"))
+hl.bind("CTRL + PRINT", hl.dsp.exec_cmd('grim -g "$(slurp)" ~/Pictures/Screenshots/ss-$(date +%y%m%d-%H%M%S).png'))
 
-hl.bind(MOD .. " + R", function()
-	currentLayoutIdx = (currentLayoutIdx % #layouts) + 1
-	local targetLayout = layouts[currentLayoutIdx]
-	hl.config({
-		general = {
-			layout = targetLayout,
-		},
-	})
-end)
+hl.bind(MOD .. " + LEFT", hl.dsp.focus({ direction = "left" }), { repeating = true })
+hl.bind(MOD .. " + RIGHT", hl.dsp.focus({ direction = "right" }), { repeating = true })
+hl.bind(MOD .. " + UP", hl.dsp.focus({ workspace = "r+1" }), { repeating = true })
+hl.bind(MOD .. " + DOWN", hl.dsp.focus({ workspace = "r-1" }), { repeating = true })
 
-hl.bind(MOD .. " + D", function()
-	local active = layouts[currentLayoutIdx]
-	if active == "dwindle" then
-		hl.dispatch(hl.dsp.layout("togglesplit"))
-	elseif active == "master" then
-		hl.dispatch(hl.dsp.layout("swapwithmaster"))
-	elseif active == "scrolling" then
-		hl.dispatch(hl.dsp.layout("center"))
-	end
-end)
+hl.bind(MOD .. " + SHIFT + LEFT", hl.dsp.window.move({ direction = "left" }))
+hl.bind(MOD .. " + SHIFT + RIGHT", hl.dsp.window.move({ direction = "right" }))
+hl.bind(MOD .. " + SHIFT + UP", hl.dsp.window.move({ workspace = "r+1" }))
+hl.bind(MOD .. " + SHIFT + DOWN", hl.dsp.window.move({ workspace = "r-1" }))
 
-hl.bind(
-	MOD .. " + PRINT",
-	hl.dsp.exec_cmd('grim -g "$(slurp)" ~/Pictures/Screenshots/screenshot-$(date +%y%m%d-%H%M%S).png')
-)
+hl.bind(MOD .. " + H", hl.dsp.focus({ direction = "left" }), { repeating = true })
+hl.bind(MOD .. " + L", hl.dsp.focus({ direction = "right" }), { repeating = true })
+hl.bind(MOD .. " + K", hl.dsp.focus({ workspace = "r+1" }), { repeating = true })
+hl.bind(MOD .. " + J", hl.dsp.focus({ workspace = "r-1" }), { repeating = true })
 
-hl.bind(MOD .. " + LEFT", hl.dsp.focus({ direction = "left" }))
-hl.bind(MOD .. " + RIGHT", hl.dsp.focus({ direction = "right" }))
-hl.bind(MOD .. " + UP", hl.dsp.focus({ direction = "up" }))
-hl.bind(MOD .. " + DOWN", hl.dsp.focus({ direction = "down" }))
+hl.bind(MOD .. " + SHIFT + H", hl.dsp.window.move({ direction = "left" }))
+hl.bind(MOD .. " + SHIFT + L", hl.dsp.window.move({ direction = "right" }))
+hl.bind(MOD .. " + SHIFT + K", hl.dsp.window.move({ workspace = "r+1" }))
+hl.bind(MOD .. " + SHIFT + J", hl.dsp.window.move({ workspace = "r-1" }))
 
 for i = 1, 10 do
 	local key = i % 10
@@ -67,8 +59,10 @@ for i = 1, 10 do
 	hl.bind(MOD .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
-hl.bind(MOD .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(MOD .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
+hl.bind(MOD .. " + mouse_up", hl.dsp.focus({ workspace = "r-1" }))
+hl.bind(MOD .. " + mouse_down", hl.dsp.focus({ workspace = "r+1" }))
+hl.bind(MOD .. " + SHIFT + mouse_up", hl.dsp.focus({ direction = "left" }))
+hl.bind(MOD .. " + SHIFT + mouse_down", hl.dsp.focus({ direction = "right" }))
 
 hl.bind(MOD .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(MOD .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })

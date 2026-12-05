@@ -146,11 +146,12 @@ shadow = false
 
 [idle]
 behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+pre_action_fade_seconds = 30
 
     [idle.behavior.lock]
     action = "lock"
     enabled = true
-    timeout = 600.0
+    timeout = 300.0
 
     [idle.behavior.lock-and-suspend]
     action = "lock_and_suspend"
@@ -160,7 +161,7 @@ behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
     [idle.behavior.screen-off]
     action = "screen_off"
     enabled = true
-    timeout = 630.0
+    timeout = 330.0
 
 [location]
 auto_locate = true
@@ -288,7 +289,7 @@ settings_window_translucent = true
     grid_columns = 3
 
 [theme]
-builtin = "Noctalia"
+builtin = "Tokyo-Night"
 community_palette = "Catppuccin Mocha Lavender"
 mode = "dark"
 pure_black_dark = true
@@ -301,7 +302,7 @@ wallpaper_scheme = "m3-content"
     enable_community_templates = false
 
 [wallpaper]
-directory = "~/nixos/modules/wallpapers"
+directory = "/home/iwan/nixos/wallpapers"
 edge_smoothness = 0.099999997764825821
 transition_duration = 1000
 transition_on_startup = true
@@ -312,13 +313,13 @@ transition_on_startup = true
     order = "alphabetical"
 
     [wallpaper.default]
-    path = "/home/iwan/nixos/modules/wallpapers/flowers.jpg"
+    path = "/home/iwan/nixos/wallpapers/dark.jpg"
 
     [wallpaper.last]
-    path = "/home/iwan/nixos/modules/wallpapers/flowers.jpg"
+    path = "/home/iwan/nixos/wallpapers/dark.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/iwan/nixos/modules/wallpapers/flowers.jpg"
+    path = "/home/iwan/nixos/wallpapers/dark.jpg"
 
 [widget.launcher]
 color = "primary"

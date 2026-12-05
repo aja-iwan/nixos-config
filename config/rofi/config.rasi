@@ -1,0 +1,12 @@
+configuration {
+  modes: "drun";
+  font: "JetBrainsMono Nerd Font 12";
+  drun-display-format: "{name}";
+  display-drun: " ";
+  icon-theme: "Papirus";
+  show-icons: true;
+  scroll-method: 1;
+  cycle: false;
+}
+
+@theme "~/nixos/config/rofi/theme.rasi"
