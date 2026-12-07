@@ -7,28 +7,6 @@
   home.homeDirectory = "/home/iwan";
   home.stateVersion = "26.05"; 
 
-  programs.git = {
-    enable = true;
-    settings = {
-      init.defaultBranch = "main";
-      credential.helper = "store";
-      core.askpass = "";
-
-      user = {
-        name = "aja-iwan";
-        email = "ajai84799@gmail.com";
-      };
-    };
-  };
-
-  programs.lazygit = {
-    enable = true;
-    settings = {
-      os.editPreset = "nvim";
-      refresher.refreshInterval = 2;
-    };
-  };
-
   programs.zsh = {
     enable = true;
     enableCompletion = true;

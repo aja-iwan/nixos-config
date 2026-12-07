@@ -34,7 +34,8 @@
     fzf
     fd
   ];
-  
+
+  programs.kdeconnect.enable = true;
   programs.zsh.enable = true;
   programs.tmux.enable = true;
   programs.dconf.enable = true;

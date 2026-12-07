@@ -20,7 +20,7 @@ Scope {
   readonly property color cyan:    "#94e2d5"
   readonly property color white:   "#bac2de"
 
-  readonly property color pillBg: Qt.alpha(bg, 0.90)   // 0 = tembus, 1 = solid
+  readonly property color pillBg: Qt.alpha(bg, 1.0)   // 0 = tembus, 1 = solid
 
   // ---- Bentuk ----
   readonly property int barHeight:  34
