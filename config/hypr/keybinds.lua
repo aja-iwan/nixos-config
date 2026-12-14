@@ -31,27 +31,27 @@ hl.bind(MOD .. " + F", hl.dsp.window.fullscreen({ mode = 1 }))
 hl.bind(MOD .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = 0 }))
 
 hl.bind("PRINT", hl.dsp.exec_cmd("grim ~/Pictures/Screenshots/ss-$(date +%y%m%d-%H%M%S).png"))
-hl.bind("CTRL + PRINT", hl.dsp.exec_cmd('grim -g "$(slurp)" ~/Pictures/Screenshots/ss-$(date +%y%m%d-%H%M%S).png'))
+hl.bind("SHIFT + PRINT", hl.dsp.exec_cmd('grim -g "$(slurp)" ~/Pictures/Screenshots/ss-$(date +%y%m%d-%H%M%S).png'))
 
+hl.bind(MOD .. " + UP", hl.dsp.focus({ workspace = "r-1" }), { repeating = true })
+hl.bind(MOD .. " + DOWN", hl.dsp.focus({ workspace = "r+1" }), { repeating = true })
 hl.bind(MOD .. " + LEFT", hl.dsp.focus({ direction = "left" }), { repeating = true })
 hl.bind(MOD .. " + RIGHT", hl.dsp.focus({ direction = "right" }), { repeating = true })
-hl.bind(MOD .. " + UP", hl.dsp.focus({ workspace = "r+1" }), { repeating = true })
-hl.bind(MOD .. " + DOWN", hl.dsp.focus({ workspace = "r-1" }), { repeating = true })
 
+hl.bind(MOD .. " + SHIFT + UP", hl.dsp.window.move({ workspace = "r-1" }))
+hl.bind(MOD .. " + SHIFT + DOWN", hl.dsp.window.move({ workspace = "r+1" }))
 hl.bind(MOD .. " + SHIFT + LEFT", hl.dsp.window.move({ direction = "left" }))
 hl.bind(MOD .. " + SHIFT + RIGHT", hl.dsp.window.move({ direction = "right" }))
-hl.bind(MOD .. " + SHIFT + UP", hl.dsp.window.move({ workspace = "r+1" }))
-hl.bind(MOD .. " + SHIFT + DOWN", hl.dsp.window.move({ workspace = "r-1" }))
 
+hl.bind(MOD .. " + K", hl.dsp.focus({ workspace = "r-1" }), { repeating = true })
+hl.bind(MOD .. " + J", hl.dsp.focus({ workspace = "r+1" }), { repeating = true })
 hl.bind(MOD .. " + H", hl.dsp.focus({ direction = "left" }), { repeating = true })
 hl.bind(MOD .. " + L", hl.dsp.focus({ direction = "right" }), { repeating = true })
-hl.bind(MOD .. " + K", hl.dsp.focus({ workspace = "r+1" }), { repeating = true })
-hl.bind(MOD .. " + J", hl.dsp.focus({ workspace = "r-1" }), { repeating = true })
 
+hl.bind(MOD .. " + SHIFT + K", hl.dsp.window.move({ workspace = "r-1" }))
+hl.bind(MOD .. " + SHIFT + J", hl.dsp.window.move({ workspace = "r+1" }))
 hl.bind(MOD .. " + SHIFT + H", hl.dsp.window.move({ direction = "left" }))
 hl.bind(MOD .. " + SHIFT + L", hl.dsp.window.move({ direction = "right" }))
-hl.bind(MOD .. " + SHIFT + K", hl.dsp.window.move({ workspace = "r+1" }))
-hl.bind(MOD .. " + SHIFT + J", hl.dsp.window.move({ workspace = "r-1" }))
 
 for i = 1, 10 do
 	local key = i % 10
