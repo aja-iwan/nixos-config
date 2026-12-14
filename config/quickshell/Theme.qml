@@ -28,7 +28,7 @@ Singleton {
   readonly property int pillPad:    14
 
   // ---- Menu ----
-  readonly property int menuRadius:    20
+  readonly property int menuRadius:    12
   readonly property int menuMaxHeight: 320
 
   // ---- Font ----
