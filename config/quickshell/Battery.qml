@@ -7,6 +7,8 @@ Row {
 
   readonly property var dev: UPower.displayDevice
   readonly property bool charging: dev.state === UPowerDeviceState.Charging
+    || dev.state === UPowerDeviceState.FullyCharged
+    || dev.state === UPowerDeviceState.PendingCharge
   readonly property bool low: dev.percentage < 0.2
   readonly property color tone: charging ? Theme.green : low ? Theme.red : Theme.fg
 

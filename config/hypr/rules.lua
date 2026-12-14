@@ -37,6 +37,12 @@ hl.window_rule({
 	float = true,
 })
 
+hl.layer_rule({
+	match = { namespace = "qs-bar" },
+	blur = true,
+	ignore_alpha = 0.5,
+})
+
 hl.window_rule({
 	name = "kitty-ws1",
 	match = { class = "^(kitty)$" },

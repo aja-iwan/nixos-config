@@ -1,9 +1,9 @@
 import QtQuick
 
 Row {
-  spacing: 8
+  spacing: 10
 
-  BarText { text: Qt.formatDateTime(Time.now, "HH:mm") }
-  BarText { text: "~"; font.bold: true }
-  BarText { text: Qt.formatDateTime(Time.now, "ddd dd MMM") }
+  BarText { text: " " + Qt.formatDateTime(Time.now, "HH:mm") }
+  BarText { text: "~" }
+  BarText { text: " " + Qt.formatDateTime(Time.now, "dd/MM/yyyy") }
 }

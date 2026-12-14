@@ -1,8 +1,11 @@
 import Quickshell
+import Quickshell.Wayland
 import Quickshell.Hyprland
 import QtQuick
 
 ShellRoot {
+  Wallpaper {}
+
   Variants {
     model: Quickshell.screens
 
@@ -10,6 +13,7 @@ ShellRoot {
       id: bar
       required property var modelData
       screen: modelData
+      WlrLayershell.namespace: "qs-bar"
 
       anchors {
         top: true
@@ -26,7 +30,7 @@ ShellRoot {
       exclusiveZone: Theme.barHeight
       color: "transparent"
 
-      property string openPanel: ""      // "", "left", "center", atau "right"
+      property string openPanel: "" // "", "left", "center", atau "right"
 
       function toggle(name) {
         openPanel = openPanel === name ? "" : name
@@ -51,13 +55,7 @@ ShellRoot {
         expanded: bar.openPanel === "left"
         onClicked: bar.toggle("left")
 
-        menu: Component {
-          Column {
-            spacing: 8
-            BarText { text: "Menu kiri"; font.bold: true }
-            BarText { text: "Isi menu ditaruh di sini"; color: Theme.white }
-          }
-        }
+        menu: Component { System {} }
 
         Clock {}
       }
