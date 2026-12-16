@@ -1,4 +1,5 @@
 import Quickshell.Io
+import QtQuick.Layouts
 import QtQuick
 
 Column {
@@ -108,20 +109,27 @@ Column {
     anchors.horizontalCenter: parent.horizontalCenter
   }
 
-  StatRow {
+  RowLayout {
     width: parent.width
-    label: " CPU"
-    value: root.cpu
-    valueText: Math.round(root.cpu * 100) + "%"
-    tone: root.level(root.cpu)
-  }
+    spacing: 12
 
-  StatRow {
-    width: parent.width
-    label: " MEM"
-    value: root.mem
-    valueText: root.gb(root.memUsed) + " GB"
-    tone: root.level(root.mem)
+    StatRow {
+      Layout.fillWidth: true
+      width: parent.width
+      label: " CPU"
+      value: root.cpu
+      valueText: Math.round(root.cpu * 100) + "%"
+      tone: root.level(root.cpu)
+    }
+
+    StatRow {
+      Layout.fillWidth: true
+      width: parent.width
+      label: " MEM"
+      value: root.mem
+      valueText: root.gb(root.memUsed) + " GB"
+      tone: root.level(root.mem)
+    }
   }
 
   StatRow {

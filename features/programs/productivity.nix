@@ -12,9 +12,7 @@
   environment.systemPackages = with pkgs; [
     android-studio
     android-tools
-    #kdePackages.kdenlive
-    #ffmpeg-full
-    #frei0r
+    kdePackages.kdenlive
     #gimp
   ];
 }

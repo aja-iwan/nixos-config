@@ -4,7 +4,7 @@
 ---- WINDOWS AND WORKSPACES ----
 --------------------------------
 
-for i = 1, 3 do
+for i = 1, 5 do
 	hl.workspace_rule({
 		workspace = tostring(i),
 		persistent = true,
@@ -43,12 +43,14 @@ hl.layer_rule({
 	ignore_alpha = 0.5,
 })
 
+-- WS 1: Terminal
 hl.window_rule({
 	name = "kitty-ws1",
 	match = { class = "^(kitty)$" },
 	workspace = "1",
 })
 
+-- WS 2: Browser
 hl.window_rule({
 	name = "brave-ws2",
 	match = { class = "^(brave-origin|brave-browser)$" },
@@ -61,14 +63,29 @@ hl.window_rule({
 	workspace = "2",
 })
 
+-- WS 3: Editing
 hl.window_rule({
-	name = "waydroid-ws3",
-	match = { class = "^([Ww]aydroid.*)$" },
+	name = "kdenlive-ws3",
+	match = { class = "^(org\\.kde\\.kdenlive)$" },
 	workspace = "3",
 })
 
+-- WS 4: Gaming
 hl.window_rule({
-	name = "sober-ws3",
+	name = "waydroid-ws4",
+	match = { class = "^([Ww]aydroid.*)$" },
+	workspace = "4",
+})
+
+hl.window_rule({
+	name = "sober-ws4",
 	match = { class = "^(org\\.vinegarhq\\.Sober)$" },
-	workspace = "3",
+	workspace = "4",
+})
+
+-- WS 5: Recording & Streaming
+hl.window_rule({
+	name = "obs-ws5",
+	match = { class = "^(com\\.obsproject\\.Studio)$" },
+	workspace = "5",
 })

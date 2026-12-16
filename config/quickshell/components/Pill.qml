@@ -1,4 +1,5 @@
 import QtQuick
+import qs.core
 
 Rectangle {
   id: root
@@ -8,7 +9,7 @@ Rectangle {
   property bool expanded: false
   property bool expandable: true
   property bool hoverable: true
-  property int menuWidth: 400
+  property int menuWidth: 350
   property int menuHeight: 500
   property Component menu: null
   signal clicked()

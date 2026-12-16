@@ -10,7 +10,8 @@
   };
 
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
-  security.pam.services.quickshell = {};
+  security.pam.services.hyprlock = {};
+  programs.hyprlock.enable = true;
   security.polkit.enable = true;
   
   environment.systemPackages = with pkgs; [
