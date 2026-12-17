@@ -10,7 +10,7 @@
   "reload_style_on_change": true,
 
   "modules-left": ["clock#time", "clock#date", "cpu", "mpris"],
-  "modules-center": ["hyprland/workspaces"],
+  "modules-center": ["ext/workspaces"],
   "modules-right": ["tray", "network", "pulseaudio", "battery"],
 
   // modules-left
@@ -40,8 +40,10 @@
   },
 
   // modules-center
-  "hyprland/workspaces": {
-    "format": "{id}"
+  "ext/workspaces": {
+    "format": "{name}",
+    "on-click": "activate",
+    "sort-by-name": true
   },
 
   // modules-right
@@ -60,10 +62,8 @@
   "pulseaudio": {
     "format": "{icon} {volume}%",
     "format-muted": "  Mute",
-    "scroll-step": 5,
-    "on-click": "~/.config/scripts/osd.sh volume mute",
-    "on-scroll-up": "~/.config/scripts/osd.sh volume up",
-    "on-scroll-down": "~/.config/scripts/osd.sh volume down",
+    "cursor": false,
+    "scroll-step": 0,
     "format-icons": { "default": [" ", " ", " "] }
   },
 

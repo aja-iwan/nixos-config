@@ -19,6 +19,9 @@ hl.config({
 			tap_to_click = true,
 		},
 	},
+	binds = {
+		scroll_event_delay = 30,
+	},
 })
 
 hl.gesture({
