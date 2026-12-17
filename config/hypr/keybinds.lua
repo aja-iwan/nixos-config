@@ -18,8 +18,8 @@ hl.bind(MOD .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(MOD .. " + SPACE", hl.dsp.exec_cmd(launcher))
 hl.bind(MOD .. " + C", hl.dsp.exec_cmd(clipboard))
 hl.bind(MOD .. " + A", hl.dsp.exec_cmd("hyprcenter"))
-hl.bind(MOD .. " + W", hl.dsp.exec_cmd("qs ipc call wallpaper next"))
-hl.bind(MOD .. " + R", hl.dsp.exec_cmd("pkill quickshell || quickshell"))
+hl.bind(MOD .. " + W", hl.dsp.exec_cmd('awww img "$(find ~/nixos/wallpapers/ -type f | shuf -n 1)"'))
+hl.bind(MOD .. " + R", hl.dsp.exec_cmd("pkill waybar || waybar"))
 
 hl.bind("CTRL + ALT + DELETE", hl.dsp.exec_cmd("hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind("CTRL + ALT + P", hl.dsp.exec_cmd("hyprpower"))
@@ -69,27 +69,28 @@ hl.bind(MOD .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 hl.bind(
 	"XF86AudioRaiseVolume",
-	hl.dsp.exec_cmd("wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+"),
+	hl.dsp.exec_cmd("~/.config/scripts/osd.sh volume up"),
 	{ locked = true, repeating = true }
 )
 hl.bind(
 	"XF86AudioLowerVolume",
-	hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
-	{ locked = true, repeating = true }
-)
-hl.bind(
-	"XF86AudioMute",
-	hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
-	{ locked = true, repeating = true }
-)
-hl.bind(
-	"XF86AudioMicMute",
-	hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
+	hl.dsp.exec_cmd("~/.config/scripts/osd.sh volume down"),
 	{ locked = true, repeating = true }
 )
 
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -n5 set 5%+"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -n5 set 5%-"), { locked = true, repeating = true })
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd("~/.config/scripts/osd.sh volume mute"), { locked = true, repeating = true })
+hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("~/.config/scripts/osd.sh mic mute"), { locked = true, repeating = true })
+
+hl.bind(
+	"XF86MonBrightnessUp",
+	hl.dsp.exec_cmd("~/.config/scripts/osd.sh brightness up"),
+	{ locked = true, repeating = true }
+)
+hl.bind(
+	"XF86MonBrightnessDown",
+	hl.dsp.exec_cmd("~/.config/scripts/osd.sh brightness down"),
+	{ locked = true, repeating = true }
+)
 
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })

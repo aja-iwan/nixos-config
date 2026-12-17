@@ -2,8 +2,10 @@
 
 {
   environment.systemPackages = with pkgs; [
-    quickshell
+    waybar
     rofi
+    awww
+    dunst
     grim
     slurp
   ];

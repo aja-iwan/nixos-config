@@ -23,7 +23,10 @@ hl.monitor({
 hl.on("hyprland.start", function()
 	hl.exec_cmd("systemctl --user start hyprpolkitagent")
 
-	hl.exec_cmd("quickshell")
+	hl.exec_cmd("waybar")
+	hl.exec_cmd("awww-daemon")
+	hl.exec_cmd("dunst")
+
 	hl.exec_cmd("hyprsunset")
 	hl.exec_cmd("hypridle")
 
@@ -37,6 +40,10 @@ end)
 
 hl.env("QT_QPA_PLATFORM", "wayland;xcb")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
+
+hl.env("AWWW_TRANSITION", "random")
+hl.env("AWWW_TRANSITION_DURATION", "1")
+hl.env("AWWW_TRANSITION_FPS", "60")
 
 hl.env("XCURSOR_THEME", "Bibata-Modern-Classic")
 hl.env("XCURSOR_SIZE", "24")

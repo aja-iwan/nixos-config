@@ -4,14 +4,16 @@ let
   dotFiles = [
     "hypr"
     "niri"
+    "waybar"
     "rofi"
+    "dunst"
+    "scripts"
     "kitty"
     "tmux"
     "nvim"
     "yazi"
     "fastfetch"
     "noctalia"
-    "quickshell"
     "kdeglobals"
   ];
 in
