@@ -99,6 +99,11 @@ tooltip label {
 #pulseaudio.muted     { color: @black; }
 
 #battery.charging,
-#battery.plugged { color: @green; }
+#battery.plugged,
+#battery.full,
+#battery.not-charging {
+  color: @green;
+}
+
 #battery.warning:not(.charging)  { color: @yellow; }
 #battery.critical:not(.charging) { color: @red; }
