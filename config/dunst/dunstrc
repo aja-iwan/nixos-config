@@ -1,21 +1,31 @@
 [global]
   origin = top-center
-  offset = (0, 50)
+  offset = (0, 30)
   width = 300
   height = (0, 200)
-  notification_limit = 5
-  gap_size = 8
   font = JetBrainsMono Nerd Font 12
+  gap_size = 8
+  notification_limit = 6
+  stack_duplicates = true
+  indicate_hidden = yes
   format = "<b>%s</b>\n%b"
+
   alignment = left
   corner_radius = 12
   frame_width = 2
   padding = 12
-  horizontal_padding = 16
+  horizontal_padding = 12
+
   icon_position = left
-  max_icon_size = 40
-  stack_duplicates = true
-  indicate_hidden = yes
+  icon_corner_radius = 12
+  max_icon_size = 48
+
+  progress_bar = true
+  progress_bar_height = 12
+  progress_bar_frame_width = 1
+  progress_bar_corner_radius = 6
+  progress_bar_min_width = 200
+  progress_bar_max_width = 300
 
   mouse_left_click = close_current
   mouse_middle_click = do_action, close_current
@@ -46,3 +56,4 @@
   appname = "osd"
   history_ignore = yes
   timeout = 2
+  format = "%s"
