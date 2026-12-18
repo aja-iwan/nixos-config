@@ -25,10 +25,8 @@
     brave-origin
     nautilus
     kitty
-    neovim
     yazi
-    cliphist
-    wl-clipboard
+    neovim
     tree-sitter
     ripgrep
     fzf

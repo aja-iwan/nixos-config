@@ -13,6 +13,8 @@ return {
 		event = "VeryLazy",
 		dependencies = "nvim-tree/nvim-web-devicons",
 		keys = {
+			{ "_", "<cmd>BufferLineCyclePrev<CR>" },
+			{ "+", "<cmd>BufferLineCycleNext<CR>" },
 			{ "(", "<cmd>BufferLineMovePrev<CR>" },
 			{ ")", "<cmd>BufferLineMoveNext<CR>" },
 		},

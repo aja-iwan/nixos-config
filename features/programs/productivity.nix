@@ -10,8 +10,6 @@
   ];
 
   environment.systemPackages = with pkgs; [
-    android-studio
-    android-tools
     kdePackages.kdenlive
     #gimp
   ];

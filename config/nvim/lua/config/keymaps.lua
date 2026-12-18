@@ -54,8 +54,8 @@ set({ "n", "v" }, "<C-v>", "v", { silent = true, desc = "Visual mode" })
 set({ "n", "v" }, "<C-q>", "v", { silent = true, desc = "Visual mode" })
 
 -- Normal
-set("n", "m", "o<Esc>", { silent = true, desc = "Insert empty line below" })
-set("n", "M", "O<Esc>", { silent = true, desc = "Insert empty line above" })
+set("n", "m", "o<Esc>", { silent = true, desc = "Insert line below" })
+set("n", "M", "O<Esc>", { silent = true, desc = "Insert line above" })
 set("n", "<C-r>", "R", { silent = true, desc = "Replace mode" })
 set("n", "<C-s>", ":%s/", { desc = "Substitute" })
 set("n", "n", "nzzzv", { silent = true, desc = "Next search" })
@@ -63,8 +63,6 @@ set("n", "N", "Nzzzv", { silent = true, desc = "Previous search" })
 set("n", "z>", "zR", { silent = true, desc = "Open all folds" })
 set("n", "z<", "zM", { silent = true, desc = "Close all folds" })
 set("n", "Q", "<cmd>bdelete<CR>", { desc = "Close buffer" })
-set("n", "+", "<cmd>bnext<CR>", { silent = true, desc = "Next buffer" })
-set("n", "_", "<cmd>bprevious<CR>", { silent = true, desc = "Previous buffer" })
 
 -- Insert
 set("i", "<C-v>", "<C-o>v", { silent = true, desc = "Start visual mode from insert" })
@@ -74,6 +72,12 @@ set("x", "<C-p>", '"_dP', { silent = true, desc = "Paste without overwriting reg
 
 -- Operator
 set("o", "w", "iw", { silent = true, desc = "Inner word" })
+
+-- Delete
+set({ "n", "v" }, "d", '"_d', { silent = true, desc = "Delete without overwriting register" })
+set({ "n", "v" }, "D", '"_D', { silent = true, desc = "Delete without overwriting register" })
+set("n", "x", '"_x', { silent = true, desc = "Delete character without overwriting register" })
+set("n", "X", '"_X', { silent = true, desc = "Delete character without overwriting register" })
 
 -- Goto
 set({ "n", "v", "o" }, "gg", "%", { silent = true, desc = "Go to matching pair" })

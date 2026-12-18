@@ -8,7 +8,7 @@
 
     ./desktops/theme.nix
     ./desktops/login.nix
-    ./desktops/niri.nix
     ./desktops/hyprland.nix
+    # ./desktops/niri.nix
   ];
 }

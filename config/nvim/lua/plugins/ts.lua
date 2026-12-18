@@ -34,4 +34,15 @@ return {
 			},
 		},
 	},
+	{
+		"nvim-treesitter/nvim-treesitter-context",
+		event = { "BufReadPost", "BufNewFile", "BufWritePre" },
+		opts = {
+			enable = true,
+			multiwindow = true,
+			max_lines = 1,
+			min_window_height = 20,
+			multiline_threshold = 1,
+		},
+	},
 }

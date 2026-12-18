@@ -8,6 +8,8 @@
     dunst
     grim
     slurp
+    cliphist
+    wl-clipboard
   ];
 
   services.upower.enable = true;

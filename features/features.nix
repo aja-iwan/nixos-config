@@ -2,9 +2,7 @@
 
 {
   imports = [
-    ./languages/kotlin.nix
-    ./languages/python.nix
-    ./languages/rust.nix
+    # ./languages/python.nix
 
     ./programs/entertainment.nix
     ./programs/productivity.nix
