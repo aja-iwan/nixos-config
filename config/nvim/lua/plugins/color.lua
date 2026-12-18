@@ -10,7 +10,7 @@ return {
 	},
 	{
 		"akinsho/bufferline.nvim",
-		event = "VeryLazy",
+		event = { "BufReadPost", "BufNewFile" },
 		dependencies = "nvim-tree/nvim-web-devicons",
 		keys = {
 			{ "_", "<cmd>BufferLineCyclePrev<CR>" },
@@ -21,7 +21,7 @@ return {
 		opts = {
 			options = {
 				diagnostics = "nvim_lsp",
-				always_show_bufferline = false,
+				always_show_bufferline = true,
 				indicator = {
 					icon = "▎",
 					style = "underline",
@@ -35,7 +35,7 @@ return {
 	},
 	{
 		"nvim-lualine/lualine.nvim",
-		event = "VeryLazy",
+		event = { "BufReadPost", "BufNewFile" },
 		dependencies = "nvim-tree/nvim-web-devicons",
 		opts = {
 			options = {
@@ -47,11 +47,8 @@ return {
 	},
 	{
 		"folke/noice.nvim",
-		event = "VeryLazy",
-		dependencies = {
-			"MunifTanjim/nui.nvim",
-			"rcarriga/nvim-notify",
-		},
+		event = { "BufReadPost", "BufNewFile", "CmdlineEnter" },
+		dependencies = "MunifTanjim/nui.nvim",
 		opts = {
 			cmdline = {
 				enabled = true,
@@ -105,7 +102,7 @@ return {
 	{
 		"nvim-mini/mini.hipatterns",
 		version = false,
-		event = { "BufReadPost", "BufNewFile", "BufWritePre" },
+		event = { "BufReadPost", "BufNewFile" },
 		config = function()
 			local hipatterns = require("mini.hipatterns")
 			hipatterns.setup({

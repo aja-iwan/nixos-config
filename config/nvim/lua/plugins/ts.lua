@@ -1,8 +1,8 @@
 return {
 	{
 		"nvim-treesitter/nvim-treesitter",
-		lazy = false,
 		version = false,
+		event = { "BufReadPost", "BufNewFile" },
 		build = ":TSUpdate",
     -- stylua: ignore start
     config = function()
@@ -25,7 +25,8 @@ return {
 	},
 	{
 		"windwp/nvim-ts-autotag",
-		event = { "BufReadPost", "BufNewFile", "BufWritePre" },
+		event = "InsertEnter",
+		dependencies = { "nvim-treesitter/nvim-treesitter" },
 		opts = {
 			opts = {
 				enable_close = true,
@@ -36,7 +37,8 @@ return {
 	},
 	{
 		"nvim-treesitter/nvim-treesitter-context",
-		event = { "BufReadPost", "BufNewFile", "BufWritePre" },
+		event = { "BufReadPost", "BufNewFile" },
+		dependencies = { "nvim-treesitter/nvim-treesitter" },
 		opts = {
 			enable = true,
 			multiwindow = true,

@@ -1,4 +1,4 @@
-local opt = vim.opt
+local opt = vim.o
 
 -- Umum
 opt.autowrite = true
@@ -63,10 +63,3 @@ opt.wildmode = "longest:full,full"
 
 -- Ejaan
 opt.spelllang = { "en" }
-
--- Netrw
-vim.g.netrw_banner = 0
-vim.g.netrw_liststyle = 0
-vim.g.netrw_keepdir = 1
-vim.g.netrw_sort_sequence = [[[\/]$,*]]
-vim.g.netrw_bufsettings = "noma nomod nu nornu nowrap ro nobl"

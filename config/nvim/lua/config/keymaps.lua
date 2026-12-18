@@ -1,11 +1,6 @@
 -- Nvi keymaps
 local set = vim.keymap.set
 
--- Toggle file explorer
-set("n", "<leader><leader>", function()
-	vim.cmd(vim.bo.filetype == "netrw" and "Rexplore" or "Explore")
-end, { desc = "Toggle netrw" })
-
 -- Clear search and stop snippet on escape
 set({ "i", "n", "s" }, "<esc>", function()
 	vim.cmd.nohlsearch()
@@ -91,23 +86,3 @@ set({ "n", "v" }, "q", "<Nop>", { silent = true, desc = "Disable macro recording
 set({ "i", "v" }, "<C-s>", "<Nop>", { silent = true, desc = "Disable <C-s>" })
 set({ "n", "i", "v" }, "<C-z>", "<Nop>", { silent = true, desc = "Disable <C-z>" })
 set({ "n", "i", "v", "o" }, "<MiddleMouse>", "<Nop>", { silent = true, desc = "Disable middle" })
-
--- Netrw
-vim.api.nvim_create_autocmd("FileType", {
-	group = vim.api.nvim_create_augroup("netrw_keymaps", { clear = true }),
-	pattern = "netrw",
-	callback = function(ev)
-		local function map(lhs, rhs, desc)
-			vim.keymap.set("n", lhs, rhs, { buffer = ev.buf, remap = true, silent = true, desc = desc })
-		end
-		map("l", "<CR>", "Open file or folder")
-		map("h", "-", "Go up one folder")
-		map(".", "gh", "Toggle dotfiles")
-		map("a", "%", "New file")
-		map("A", "d", "New folder")
-		map("r", "R", "Rename")
-		map("x", "D", "Delete")
-		map("Q", "<cmd>bdelete<CR>", "Close explorer")
-		map("<C-l>", "<C-w>l", "Go to right window")
-	end,
-})

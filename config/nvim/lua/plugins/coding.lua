@@ -2,7 +2,7 @@ return {
 	{
 		"nvim-mini/mini.pairs",
 		version = false,
-		event = "VeryLazy",
+		event = "InsertEnter",
 		opts = {
 			modes = { insert = true, command = true, terminal = false },
 			skip_unbalanced = true,
@@ -11,7 +11,7 @@ return {
 	},
 	{
 		"folke/ts-comments.nvim",
-		event = "VeryLazy",
+		event = { "BufReadPost", "BufNewFile" },
 		opts = {},
 		keys = {
 			{ "<leader>cc", "gcc", remap = true, desc = "Toggle comment" },
@@ -67,7 +67,7 @@ return {
 	{
 		"nvim-mini/mini.surround",
 		version = false,
-		event = "VeryLazy",
+		event = { "BufReadPost", "BufNewFile" },
 		opts = {
 			mappings = {
 				add = "<leader>sa",
