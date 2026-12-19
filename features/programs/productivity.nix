@@ -11,6 +11,8 @@
 
   environment.systemPackages = with pkgs; [
     kdePackages.kdenlive
+    audacity
+    inkscape
     #gimp
   ];
 }

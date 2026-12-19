@@ -85,56 +85,35 @@ return {
 		end,
 	},
 	{
-		"nvim-mini/mini.files",
-		version = false,
+		"stevearc/oil.nvim",
+		lazy = false,
+		dependencies = { "nvim-tree/nvim-web-devicons" },
 		keys = {
 			{
 				"<leader><leader>",
 				function()
-					local files = require("mini.files")
-					if files.close() then
-						return
+					local oil = require("oil")
+					if vim.bo.filetype == "oil" then
+						oil.close()
+					else
+						oil.open()
 					end
-
-					-- Dua kolom: direktori dan preview
-					local w = files.config.windows
-					local total = vim.o.columns
-					w.width_focus = math.floor(total * 0.5) - 2
-					w.width_preview = total - (w.width_focus + 2) - 2
-
-					local name = vim.api.nvim_buf_get_name(0)
-					files.open(vim.uv.fs_stat(name) and name or nil, false)
 				end,
 				desc = "Toggle file explorer",
 			},
 		},
 		opts = {
-			windows = {
-				max_number = 2,
-				preview = true,
-			},
-			options = {
-				permanent_delete = true,
-				use_as_default_explorer = true,
+			default_file_explorer = true,
+			columns = { "icon" },
+			delete_to_trash = true,
+			skip_confirm_for_simple_edits = true,
+			view_options = { show_hidden = true },
+			keymaps = {
+				["<C-h>"] = false,
+				["<C-l>"] = false,
+				["l"] = { "actions.select", mode = "n" },
+				["h"] = { "actions.parent", mode = "n" },
 			},
 		},
-		config = function(_, opts)
-			require("mini.files").setup(opts)
-
-			-- Tinggi: antara tabline dan statusline
-			vim.api.nvim_create_autocmd("User", {
-				group = vim.api.nvim_create_augroup("mini_files_fullscreen", { clear = true }),
-				pattern = "MiniFilesWindowUpdate",
-				callback = function(args)
-					local win = args.data.win_id
-					local config = vim.api.nvim_win_get_config(win)
-					local top = vim.o.showtabline > 0 and 1 or 0
-					local bottom = vim.o.cmdheight + (vim.o.laststatus > 0 and 1 or 0)
-					config.row = top
-					config.height = vim.o.lines - top - bottom - 2
-					vim.api.nvim_win_set_config(win, config)
-				end,
-			})
-		end,
 	},
 }

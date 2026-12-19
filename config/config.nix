@@ -26,7 +26,7 @@ in
     enable = true;
     settings = {
       init.defaultBranch = "main";
-      credential.helper = "store";
+      credential.helper = "store --file ~/.config/git/credentials";
       core.askpass = "";
 
       user = {
