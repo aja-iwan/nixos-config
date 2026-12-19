@@ -11,6 +11,12 @@ for i = 1, 5 do
 	})
 end
 
+hl.config({
+	xwayland = {
+		force_zero_scaling = true,
+	},
+})
+
 hl.window_rule({
 	name = "suppress-maximize-events",
 	match = { class = ".*" },
@@ -67,6 +73,18 @@ hl.window_rule({
 hl.window_rule({
 	name = "kdenlive-ws3",
 	match = { class = "^(org\\.kde\\.kdenlive)$" },
+	workspace = "3",
+})
+
+hl.window_rule({
+	name = "audacity-ws3",
+	match = { class = "^([Aa]udacity4)$" },
+	workspace = "3",
+})
+
+hl.window_rule({
+	name = "inkscape-ws3",
+	match = { class = "^(org\\.inkscape\\.Inkscape)$" },
 	workspace = "3",
 })
 

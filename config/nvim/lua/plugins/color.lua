@@ -10,7 +10,7 @@ return {
 	},
 	{
 		"akinsho/bufferline.nvim",
-		event = { "BufReadPost", "BufNewFile" },
+		event = "VeryLazy",
 		dependencies = "nvim-tree/nvim-web-devicons",
 		keys = {
 			{ "_", "<cmd>BufferLineCyclePrev<CR>" },
@@ -35,7 +35,7 @@ return {
 	},
 	{
 		"nvim-lualine/lualine.nvim",
-		event = { "BufReadPost", "BufNewFile" },
+		event = "VeryLazy",
 		dependencies = "nvim-tree/nvim-web-devicons",
 		opts = {
 			options = {
