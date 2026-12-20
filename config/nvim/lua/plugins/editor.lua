@@ -116,4 +116,22 @@ return {
 			},
 		},
 	},
+	{
+		"jiaoshijie/undotree",
+		cmd = "Undotree",
+		keys = {
+			{
+				"<C-u>",
+				function()
+					require("undotree").toggle()
+				end,
+				desc = "Toggle undotree",
+			},
+		},
+		opts = {
+			float_diff = true,
+			layout = "left_bottom",
+			position = "left",
+		},
+	},
 }

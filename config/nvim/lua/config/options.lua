@@ -1,6 +1,6 @@
 local opt = vim.o
 
--- Umum
+-- General
 opt.autowrite = true
 opt.clipboard = "unnamedplus"
 opt.confirm = true
@@ -10,7 +10,7 @@ opt.undofile = true
 opt.undolevels = 100
 opt.updatetime = 200
 
--- Tampilan
+-- Appearance
 opt.conceallevel = 0
 opt.cursorline = true
 opt.laststatus = 3
@@ -27,7 +27,7 @@ opt.smoothscroll = true
 opt.termguicolors = true
 opt.wrap = false
 
--- Indentasi dan format
+-- Indentation and formatting
 opt.expandtab = true
 opt.formatoptions = "jcroqlnt"
 opt.shiftround = true
@@ -40,14 +40,14 @@ opt.foldlevel = 99
 opt.foldmethod = "indent"
 opt.foldtext = ""
 
--- Pencarian
+-- Search
 opt.grepformat = "%f:%l:%c:%m"
 opt.grepprg = "rg --vimgrep"
 opt.ignorecase = true
 opt.inccommand = "nosplit"
 opt.smartcase = true
 
--- Window dan navigasi
+-- Window and navigation
 opt.jumpoptions = "view"
 opt.splitbelow = true
 opt.splitkeep = "screen"
@@ -60,6 +60,3 @@ opt.completeopt = "menu,menuone,noselect"
 opt.pumblend = 10
 opt.pumheight = 10
 opt.wildmode = "longest:full,full"
-
--- Ejaan
-opt.spelllang = { "en" }
