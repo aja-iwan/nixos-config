@@ -67,8 +67,8 @@ set("n", "<C-d>", ":%s///gc<Left><Left><Left><Left>", { desc = "Delete matches" 
 
 -- Line editing --
 
-set("n", "m", "o<Esc>", { desc = "Insert line below" })
-set("n", "M", "O<Esc>", { desc = "Insert line above" })
+set("n", "m", "o<Esc>", { desc = "Make line below" })
+set("n", "M", "O<Esc>", { desc = "Make line above" })
 set("n", "<C-m>", "i<Space><Esc>", { desc = "Insert space" })
 set({ "n", "x", "i" }, "<C-x>", "<BS>", { desc = "Backspace" })
 
