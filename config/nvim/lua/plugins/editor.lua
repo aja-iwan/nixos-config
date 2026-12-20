@@ -4,16 +4,9 @@ return {
 		event = "VeryLazy",
 		opts = {
 			preset = "helix",
-			spec = {
-				{ "<MiddleMouse>", mode = { "n", "i", "v", "o" }, hidden = true },
-				{ "<Left>", mode = { "n", "i", "v" }, hidden = true },
-				{ "<Right>", mode = { "n", "i", "v" }, hidden = true },
-				{ "<Up>", mode = { "n", "i", "v" }, hidden = true },
-				{ "<Down>", mode = { "n", "i", "v" }, hidden = true },
-				{ "<C-z>", mode = { "n", "i", "v" }, hidden = true },
-				{ "<C-s>", mode = { "i", "v" }, hidden = true },
-				{ "q", mode = { "n", "v" }, hidden = true },
-			},
+			filter = function(mapping)
+				return not (mapping.desc and mapping.desc:find("^Disable"))
+			end,
 		},
 		keys = {
 			{
@@ -118,16 +111,7 @@ return {
 	},
 	{
 		"jiaoshijie/undotree",
-		cmd = "Undotree",
-		keys = {
-			{
-				"<C-u>",
-				function()
-					require("undotree").toggle()
-				end,
-				desc = "Toggle undotree",
-			},
-		},
+		lazy = true,
 		opts = {
 			float_diff = true,
 			layout = "left_bottom",

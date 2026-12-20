@@ -34,8 +34,8 @@
   "mpris": {
     "format": "{player_icon} {artist} - {title}",
     "format-paused": "{status_icon} {artist} - {title}",
-    "player-icons": { "default": "" },
-    "status-icons": { "paused": "" },
+    "player-icons": { "default": "" },
+    "status-icons": { "paused": "" },
     "max-length": 20
   },
 
